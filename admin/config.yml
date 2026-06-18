@@ -1,0 +1,149 @@
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/hooked-on-site
+  branch: main
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+
+media_folder: "static/img"
+public_folder: "/static/img"
+
+collections:
+
+  # ── SITE SETTINGS ────────────────────────────────────────────────────────────
+  - name: "site_settings"
+    label: "Site Settings"
+    files:
+
+      - name: "brand"
+        label: "Brand & Contact"
+        file: "_data/site.json"
+        fields:
+          - label: "Brand"
+            name: "brand"
+            widget: "object"
+            fields:
+              - { label: "Business Name", name: "name", widget: "string" }
+              - { label: "Site Tagline (footer)", name: "tagline", widget: "string" }
+              - { label: "Contact Email", name: "email", widget: "string" }
+              - { label: "ABN", name: "abn", widget: "string" }
+              - { label: "Location", name: "location", widget: "string" }
+              - { label: "Response Time", name: "response_time", widget: "string" }
+
+          - label: "Hero Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow Text (above title)", name: "eyebrow", widget: "string" }
+              - { label: "Title Line 1", name: "title_line1", widget: "string" }
+              - { label: "Title Line 2", name: "title_line2", widget: "string" }
+              - { label: "Title Accent Line (red)", name: "title_accent", widget: "string" }
+              - { label: "Subtitle / Description", name: "subtitle", widget: "text" }
+
+          - label: "About Section"
+            name: "about"
+            widget: "object"
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Body Text", name: "body", widget: "text" }
+              - { label: "Badge Text (on image)", name: "badge_text", widget: "string" }
+              - { label: "Hero Image", name: "hero_image", widget: "image", required: false }
+              - { label: "Image Alt Text", name: "hero_image_alt", widget: "string", required: false }
+
+          - label: "Stats Bar"
+            name: "stats"
+            widget: "list"
+            fields:
+              - { label: "Value", name: "value", widget: "string" }
+              - { label: "Label", name: "label", widget: "string" }
+
+          - label: "Social Links"
+            name: "social"
+            widget: "list"
+            fields:
+              - { label: "Platform", name: "platform", widget: "string" }
+              - { label: "Handle", name: "handle", widget: "string" }
+              - { label: "URL", name: "url", widget: "string" }
+              - { label: "Icon (emoji)", name: "icon", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+
+  # ── COMPETITION (BIGGEST FISH FORMAT) ───────────────────────────────────────
+  - name: "competition_settings"
+    label: "Competition"
+    files:
+
+      - name: "competition"
+        label: "Monthly Species, Prizes & Winners"
+        file: "_data/competition.json"
+        fields:
+          - label: "Current Month"
+            name: "current_month"
+            widget: "object"
+            fields:
+              - { label: "Month Label (e.g. July 2026)", name: "label", widget: "string" }
+              - { label: "Status", name: "status", widget: "select", options: ["live", "upcoming", "closed"] }
+              - { label: "Code Note (shown publicly — not the code itself)", name: "code_note", widget: "string" }
+              - { label: "Monthly Membership Price ($AUD)", name: "membership_monthly", widget: "number" }
+              - { label: "Annual Membership Price ($AUD)", name: "membership_annual", widget: "number" }
+              - { label: "Stripe Link — Monthly Plan", name: "stripe_link_monthly", widget: "string" }
+              - { label: "Stripe Link — Annual Plan", name: "stripe_link_annual", widget: "string" }
+              - { label: "Submission Form Link (Typeform)", name: "submission_form_link", widget: "string" }
+              - { label: "Entries Close Date", name: "closes_date", widget: "datetime" }
+              - { label: "Leaderboard Last Updated", name: "leaderboard_updated", widget: "datetime" }
+
+          - label: "Adult Species This Month (5)"
+            name: "adult_species"
+            widget: "list"
+            summary: "{{fields.species}} — {{fields.prize_value}}"
+            fields:
+              - { label: "Species", name: "species", widget: "string" }
+              - { label: "Difficulty", name: "difficulty", widget: "select", options: ["Hardest", "Hard", "Moderate", "Easy", "Easiest"] }
+              - { label: "Prize Name", name: "prize_name", widget: "string" }
+              - { label: "Prize Value", name: "prize_value", widget: "string" }
+              - { label: "Note (eligibility/method)", name: "note", widget: "string", required: false }
+
+          - label: "Kids Species This Month (3 — subset of Adult list)"
+            name: "kids_species"
+            widget: "list"
+            summary: "{{fields.species}} — {{fields.prize_value}}"
+            fields:
+              - { label: "Species", name: "species", widget: "string" }
+              - { label: "Prize Name", name: "prize_name", widget: "string" }
+              - { label: "Prize Value", name: "prize_value", widget: "string" }
+
+          - label: "Current Leaders (optional teaser)"
+            name: "current_leaders"
+            widget: "list"
+            summary: "{{fields.species}}"
+            fields:
+              - { label: "Species", name: "species", widget: "string" }
+              - { label: "Length Note (e.g. '780mm currently leading')", name: "length_note", widget: "string" }
+
+          - label: "Live Leaderboard — Top 3 Per Species"
+            name: "leaderboard"
+            widget: "list"
+            summary: "{{fields.species}} — #{{fields.rank}} {{fields.name}} ({{fields.length}}mm)"
+            hint: "Add up to 3 entries per species (rank 1, 2, 3). Standings only — does not affect prize winner, which is always the single biggest verified fish at month end."
+            fields:
+              - { label: "Species", name: "species", widget: "string", hint: "Must exactly match a species name from the Adult or Kids list above" }
+              - { label: "Rank", name: "rank", widget: "select", options: [1, 2, 3] }
+              - { label: "Angler Name", name: "name", widget: "string", hint: "First name + last initial only (e.g. Jake M.) — or first name + age for kids" }
+              - { label: "Fish Length (mm)", name: "length", widget: "number" }
+              - { label: "Division", name: "division", widget: "select", options: ["Adult", "Kids"] }
+
+          - label: "Past Monthly Winners"
+            name: "past_winners"
+            widget: "list"
+            summary: "{{fields.month}}"
+            fields:
+              - { label: "Month", name: "month", widget: "string" }
+              - label: "Results"
+                name: "results"
+                widget: "list"
+                summary: "{{fields.division}} — {{fields.species}} — {{fields.name}}"
+                fields:
+                  - { label: "Division", name: "division", widget: "select", options: ["Adult", "Kids"] }
+                  - { label: "Species", name: "species", widget: "string" }
+                  - { label: "Winner Name", name: "name", widget: "string" }
+                  - { label: "Fish Length (mm)", name: "length", widget: "number" }
+                  - { label: "Prize", name: "prize", widget: "string" }

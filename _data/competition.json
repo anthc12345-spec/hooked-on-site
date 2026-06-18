@@ -1,0 +1,51 @@
+{
+  "current_month": {
+    "label": "July 2026",
+    "status": "live",
+    "code_note": "New verification code sent by email to active members on the 1st of each month",
+    "membership_monthly": 15,
+    "membership_annual": 100,
+    "stripe_link_monthly": "https://buy.stripe.com/YOUR_MONTHLY_LINK",
+    "stripe_link_annual": "https://buy.stripe.com/YOUR_ANNUAL_LINK",
+    "submission_form_link": "https://form.typeform.com/to/YOUR_FORM_ID",
+    "closes_date": "2026-07-31T23:59:00+08:00",
+    "leaderboard_updated": "2026-07-09T21:00:00+08:00"
+  },
+  "adult_species": [
+    { "species": "WA Dhufish (shore-based)", "difficulty": "Hardest", "prize_name": "Premium spin reel", "prize_value": "$500", "note": "Land-based only — current WA closure rules apply" },
+    { "species": "Yellowtail Kingfish", "difficulty": "Hard", "prize_name": "Quality jigging combo", "prize_value": "$250", "note": "Open year-round, no closure restrictions" },
+    { "species": "Tailor", "difficulty": "Moderate", "prize_name": "Tackle pack", "prize_value": "$150", "note": "Accessible from shore and boat" },
+    { "species": "Black Bream", "difficulty": "Moderate", "prize_name": "Bream lure pack", "prize_value": "$120", "note": "Popular estuary target, WA icon species" },
+    { "species": "Flathead", "difficulty": "Easiest", "prize_name": "Daiwa Bait Junkie pack", "prize_value": "$80", "note": "Most accessible species this month" }
+  ],
+  "kids_species": [
+    { "species": "Tailor", "prize_name": "Kids tackle pack", "prize_value": "$75" },
+    { "species": "Black Bream", "prize_name": "Kids tackle pack", "prize_value": "$75" },
+    { "species": "Flathead", "prize_name": "Kids tackle pack", "prize_value": "$75" }
+  ],
+  "leaderboard": [
+    { "species": "WA Dhufish (shore-based)", "rank": 1, "name": "Travis B.", "length": 640, "division": "Adult" },
+    { "species": "WA Dhufish (shore-based)", "rank": 2, "name": "Sam K.", "length": 590, "division": "Adult" },
+    { "species": "WA Dhufish (shore-based)", "rank": 3, "name": "Pete R.", "length": 560, "division": "Adult" },
+    { "species": "Yellowtail Kingfish", "rank": 1, "name": "Mick O.", "length": 870, "division": "Adult" },
+    { "species": "Yellowtail Kingfish", "rank": 2, "name": "Jake M.", "length": 810, "division": "Adult" },
+    { "species": "Tailor", "rank": 1, "name": "Dean W.", "length": 480, "division": "Adult" },
+    { "species": "Tailor", "rank": 2, "name": "Charlie (11)", "length": 460, "division": "Kids" },
+    { "species": "Tailor", "rank": 3, "name": "Corey L.", "length": 440, "division": "Adult" },
+    { "species": "Black Bream", "rank": 1, "name": "Corey L.", "length": 420, "division": "Adult" },
+    { "species": "Black Bream", "rank": 2, "name": "Maddie (13)", "length": 390, "division": "Kids" },
+    { "species": "Flathead", "rank": 1, "name": "Brett S.", "length": 510, "division": "Adult" },
+    { "species": "Flathead", "rank": 2, "name": "Charlie (11)", "length": 495, "division": "Kids" },
+    { "species": "Flathead", "rank": 3, "name": "Sam K.", "length": 470, "division": "Adult" }
+  ],
+  "past_winners": [
+    {
+      "month": "June 2026",
+      "results": [
+        { "division": "Adult", "species": "Pink Snapper", "name": "Jake M.", "length": 780, "prize": "Premium spin reel" },
+        { "division": "Adult", "species": "Samsonfish", "name": "Dean W.", "length": 810, "prize": "Jigging combo" },
+        { "division": "Kids", "species": "Flathead", "name": "Charlie (age 11)", "length": 520, "prize": "Kids tackle pack" }
+      ]
+    }
+  ]
+}

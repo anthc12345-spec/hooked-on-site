@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biggest Fish — Hooked On</title>
+  <meta name="description" content="Hooked On Biggest Fish — WA's monthly biggest-fish competition. 5 species, biggest verified fish wins. Adults & Kids divisions. $15/month or $100/year.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐟</text></svg>">
+  <style>
+    /* Page-specific additions for Biggest Fish format */
+    .month-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 2.5rem; }
+    .month-card { background: var(--card); padding: 1.75rem 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; position: relative; }
+    .month-card.hardest { border-top: 3px solid var(--red); }
+    .month-card__diff { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--red); }
+    .month-card__species { font-family: var(--display); font-size: 1.8rem; line-height: 1.1; }
+    .month-card__prize { font-size: 0.9rem; color: var(--white); font-weight: 600; }
+    .month-card__value { font-family: var(--display); font-size: 2.2rem; color: var(--red); }
+    .month-card__note { font-size: 0.78rem; color: var(--grey); line-height: 1.5; }
+    .kids-tag { display: inline-block; background: var(--navy); color: var(--white); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.2rem 0.5rem; margin-top: 0.25rem; }
+    .division-toggle { display: flex; gap: 0; border: 1px solid var(--border); margin-bottom: 0; width: fit-content; }
+    .division-btn { padding: 0.7rem 1.5rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; background: var(--card); color: var(--grey); border: none; border-right: 1px solid var(--border); cursor: pointer; }
+    .division-btn:last-child { border-right: none; }
+    .division-btn.active { background: var(--navy); color: var(--white); }
+    .plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .plan-card { background: var(--card); border: 1px solid var(--border); padding: 2rem; text-align: center; }
+    .plan-card.featured { border-top: 3px solid var(--red); }
+    .plan-card__label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--red); margin-bottom: 0.75rem; }
+    .plan-card__price { font-family: var(--display); font-size: 3.5rem; line-height: 1; }
+    .plan-card__price span { font-size: 1.4rem; color: var(--grey); }
+    .plan-card__period { font-size: 0.82rem; color: var(--grey); margin: 0.5rem 0 1.5rem; }
+    .code-steps { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+    .code-step { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 1.25rem; background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--navy); }
+    .code-step__num { font-family: var(--display); font-size: 1.8rem; color: var(--border); flex-shrink: 0; }
+    @media (max-width: 700px) { .plan-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a class="nav__logo" href="index.html">HOOKED <span>ON</span></a>
+  <ul class="nav__links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="competition.html" class="active">Biggest Fish</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#social">Community</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+    <li><a href="#join" class="nav__cta">Join — $15/mo</a></li>
+  </ul>
+  <button class="nav__burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- SEASON BANNER -->
+<div class="season-banner">
+  <span class="season-banner__label" id="banner-label">● Live Now</span>
+  <span class="season-banner__text" id="banner-text">July 2026 — This Month's 5 Species</span>
+  <span class="season-banner__closes" id="season-countdown">Loading...</span>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <span class="section-label">Hooked On Biggest Fish</span>
+    <h1 class="page-hero__title">BIGGEST FISH WINS</h1>
+    <p class="page-hero__sub">No points. No leaderboard maths. Five species announced every month — land the single biggest verified fish of any species and it's yours. Adults and Kids divisions run side by side, every month.</p>
+    <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap">
+      <a href="#join" class="btn btn--red">Join Hooked On Biggest Fish</a>
+      <a href="#how" class="btn btn--outline">How It Works</a>
+    </div>
+  </div>
+</section>
+
+<!-- THIS MONTH -->
+<section class="section section--dark" id="this-month">
+  <div class="container">
+    <span class="section-label">This Month's Lineup</span>
+    <h2 class="section-title" id="month-heading">July 2026</h2>
+    <p class="section-body" style="margin-bottom:1rem">Five species. One winner each — biggest verified fish by month's end takes the prize. Submit as many entries as you like; only your best counts.</p>
+
+    <div class="division-toggle" data-tab-group>
+      <button class="division-btn active" data-tab="adults">Adults — 5 Species</button>
+      <button class="division-btn" data-tab="kids">Kids — 3 Species</button>
+    </div>
+
+    <div data-div-panel="adults">
+      <div class="month-grid" id="adult-species-grid"></div>
+    </div>
+    <div data-div-panel="kids" style="display:none">
+      <div class="month-grid" id="kids-species-grid"></div>
+      <p style="font-size:0.82rem;color:var(--grey);margin-top:1.25rem">Kids division (under 16) automatically features the 3 most accessible species from the Adult lineup. Kids prizes are fixed regardless of species — it's about getting young anglers out and having a crack, not chasing the biggest prize.</p>
+    </div>
+
+    <div style="margin-top:2rem;padding:1rem 1.25rem;background:var(--card);border:1px solid var(--border);font-size:0.82rem;color:var(--grey)" id="code-note-box">
+      🔑 New verification code sent by email to active members on the 1st of each month — required in every entry photo.
+    </div>
+  </div>
+</section>
+
+<!-- LIVE LEADERBOARD -->
+<section class="section section--card" id="leaderboard">
+  <div class="container">
+    <span class="section-label">Live Standings</span>
+    <h2 class="section-title">Top 3 — See Where You Stand</h2>
+    <p class="section-body" style="margin-bottom:0.5rem">Top 3 biggest verified fish per species, updated as entries are confirmed. This is for bragging rights only — the prize for each species always goes to the single biggest fish at month's end, win or lose your spot in the top 3 along the way.</p>
+    <p style="font-size:0.78rem;color:var(--grey);margin-bottom:2rem" id="lb-updated">Standings last updated: —</p>
+
+    <div class="lb-tabs" id="lb-tabs"></div>
+    <div id="lb-panels"></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section section--card" id="how">
+  <div class="container">
+    <span class="section-label">How It Works</span>
+    <h2 class="section-title">Simple by Design</h2>
+    <div class="steps" style="margin-top:2.5rem">
+      <div class="step">
+        <div class="step__num">1</div>
+        <div class="step__icon">📅</div>
+        <div class="step__title">Species Announced</div>
+        <div class="step__body">Hooked On names next month's 5 species and prizes 5–7 days before the month starts. No surprises — you'll know what's up well ahead of time.</div>
+      </div>
+      <div class="step">
+        <div class="step__num">2</div>
+        <div class="step__icon">🔑</div>
+        <div class="step__title">Get Your Code</div>
+        <div class="step__body">Active members receive a new verification code by email on the 1st. This code must appear in every entry photo that month.</div>
+      </div>
+      <div class="step">
+        <div class="step__num">3</div>
+        <div class="step__icon">🎣</div>
+        <div class="step__title">Fish Your Targets</div>
+        <div class="step__body">Go for any of the month's species. Adults: all 5. Kids: the 3 marked for Kids division. Fish as much as you like all month.</div>
+      </div>
+      <div class="step">
+        <div class="step__num">4</div>
+        <div class="step__icon">📏</div>
+        <div class="step__title">Measure on a Mat</div>
+        <div class="step__body">Fish flat on a measuring mat, nose at the zero mark, this month's code visible in the same photo. Mats only — no rulers or tapes.</div>
+      </div>
+      <div class="step">
+        <div class="step__num">5</div>
+        <div class="step__icon">📤</div>
+        <div class="step__title">Submit — Unlimited Tries</div>
+        <div class="step__body">Submit as many entries as you like across the month. Only your longest verified fish per species counts — no need to track it yourself.</div>
+      </div>
+      <div class="step">
+        <div class="step__num">6</div>
+        <div class="step__icon">🏆</div>
+        <div class="step__title">Biggest Wins</div>
+        <div class="step__body">Month closes on the last day at 11:59 PM. The single biggest verified fish per species wins that species' prize. Simple as that.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:2.5rem;padding:1.5rem;background:var(--black);border:1px solid var(--border);border-left:3px solid var(--red)">
+      <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--red);margin-bottom:0.5rem">Measuring Mat Required</div>
+      <p style="font-size:0.86rem;color:var(--grey);margin:0">Rulers and tape measures are not accepted — a measuring mat laid flat with the fish gives the clearest, most consistent verification. Available cheaply from most tackle shops or online.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP / JOIN -->
+<section class="section section--dark" id="join">
+  <div class="container">
+    <span class="section-label">Membership</span>
+    <h2 class="section-title">Join Hooked On Biggest Fish</h2>
+    <p class="section-body" style="margin-bottom:2.5rem">One membership covers an Adult entrant and a Kids entrant per household — no need to pay twice.</p>
+
+    <div class="plan-grid">
+      <div class="plan-card">
+        <div class="plan-card__label">Monthly</div>
+        <div class="plan-card__price"><span>$</span>15</div>
+        <div class="plan-card__period">per month — auto-renews</div>
+        <ul style="text-align:left;display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1.5rem;font-size:0.86rem">
+          <li>✓ Entry into all 5 Adult species this month</li>
+          <li>✓ Kids division entry for one junior angler</li>
+          <li>✓ Unlimited submissions per species</li>
+          <li>✓ New verification code each month</li>
+          <li>✓ Cancel anytime</li>
+        </ul>
+        <a href="#" id="stripe-monthly-link" class="btn btn--outline btn--full" target="_blank">Join Monthly — $15</a>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-card__label">Best Value — Annual</div>
+        <div class="plan-card__price"><span>$</span>100</div>
+        <div class="plan-card__period">per year — under $8.35/month</div>
+        <ul style="text-align:left;display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1.5rem;font-size:0.86rem">
+          <li>✓ Everything in Monthly</li>
+          <li>✓ 12 months locked in at the lower rate</li>
+          <li>✓ One annual payment — no monthly admin</li>
+          <li>✓ Never miss a month's species drop</li>
+        </ul>
+        <a href="#" id="stripe-annual-link" class="btn btn--red btn--full" target="_blank">Join Annual — $100</a>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem;text-align:center">
+      <a href="#" id="submission-form-link" class="btn btn--outline" target="_blank">📤 Submit This Month's Entry</a>
+      <p style="font-size:0.78rem;color:var(--grey);margin-top:0.75rem">Submission link is sent with your monthly verification code — active members only</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAST WINNERS -->
+<section class="section section--card" id="winners">
+  <div class="container">
+    <span class="section-label">Past Winners</span>
+    <h2 class="section-title" style="margin-bottom:2rem">Monthly Results</h2>
+    <div id="past-winners-list" style="border:1px solid var(--border)">
+      <div style="padding:2rem;text-align:center;color:var(--grey);font-size:0.9rem">Results from completed months will appear here.</div>
+    </div>
+  </div>
+</section>
+
+<!-- RULES ACCORDION -->
+<section class="section section--dark" id="rules">
+  <div class="container">
+    <span class="section-label">Rules & T&Cs</span>
+    <h2 class="section-title" style="margin-bottom:2rem">Competition Rules</h2>
+    <div class="accordion">
+      <div class="accordion-item">
+        <button class="accordion-btn">1. Eligibility <span class="acc-icon">+</span></button>
+        <div class="accordion-body">Open to Australian residents. Adult division: 16+. Kids division: under 16, with parent/guardian consent at registration. Employees of Hooked On Operations Pty Ltd and immediate family are not eligible.</div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-btn">2. Membership & Format <span class="acc-icon">+</span></button>
+        <div class="accordion-body">Membership is $15/month (auto-renewing) or $100/year. Only active members receive the monthly verification code and may submit entries. Each month, Hooked On announces 5 Adult species and prizes 5–7 days prior. The Kids division is automatically the 3 most accessible of those 5.</div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-btn">3. Submissions <span class="acc-icon">+</span></button>
+        <div class="accordion-body">Unlimited submissions per species per month. Only the longest verified entry per species, per entrant, counts toward the win. Submissions accepted from the 1st to the last day of the month, 11:59 PM AWST.</div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-btn">4. Photo & Measurement Standards <span class="acc-icon">+</span></button>
+        <div class="accordion-body">Fish must be laid flat on a measuring mat (rulers/tapes not accepted), nose at the zero mark, with the current month's verification code clearly visible in the same photo. Digitally manipulated or misleading photos result in disqualification.</div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-btn">5. Fishing Regulations Compliance <span class="acc-icon">+</span></button>
+        <div class="accordion-body">All catches must comply with the Fish Resources Management Act 1994 (WA) and current DPIRD regulations. Boat-based demersal fishing in the West Coast bioregion is closed until Spring 2027 — any method restriction for a species (e.g. land-based-only for Dhufish) will be stated at announcement, and breaches result in disqualification.</div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-btn">6. Winners & Prizes <span class="acc-icon">+</span></button>
+        <div class="accordion-body">One winner per species per month — the single biggest verified fish. Ties broken by earliest submission timestamp. Prizes are non-transferable, cannot be exchanged for cash, and are only delivered within Australia. Winners must respond within 7 days of notification or forfeit the prize.</div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-btn">7. Privacy & Disqualification <span class="acc-icon">+</span></button>
+        <div class="accordion-body">Personal data is handled per the Australian Privacy Act 1988 and used only for competition administration. Hooked On may disqualify any entrant for fraudulent entries, false declarations, or conduct contrary to the spirit of the competition. Decisions are final.</div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-btn">8. Promoter & Governing Law <span class="acc-icon">+</span></button>
+        <div class="accordion-body">Promoter: Hooked On Operations Pty Ltd (ABN: <span data-abn>[INSERT ABN]</span>), Western Australia. Contact: <span data-email>support@hookedon.com.au</span>. Governed by the laws of Western Australia. Last updated: June 2026.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand">HOOKED <span>ON</span></div>
+        <p class="footer__tagline" data-tagline>Western Australia's fishing competition. Skills-based. Gear prizes. Built by anglers for anglers.</p>
+      </div>
+      <div>
+        <div class="footer__heading">Biggest Fish</div>
+        <ul class="footer__links">
+          <li><a href="#this-month">This Month's Species</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#join">Join — $15/mo</a></li>
+          <li><a href="#winners">Past Winners</a></li>
+          <li><a href="#rules">Rules & T&Cs</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__heading">Hooked On</div>
+        <ul class="footer__links">
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#social">Community</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Hooked On Operations Pty Ltd. All rights reserved. ABN: <span data-abn>[INSERT ABN]</span></span>
+      <div class="footer__legal"><a href="#rules">T&Cs</a><a href="#">Privacy</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/content.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

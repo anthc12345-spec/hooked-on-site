@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hooked On — WA Fishing Community</title>
+  <meta name="description" content="Hooked On is a Western Australia fishing community. Join Hooked On Biggest Fish — the monthly biggest-fish competition for Adults and Kids.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐟</text></svg>">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a class="nav__logo" href="index.html">HOOKED <span>ON</span></a>
+  <ul class="nav__links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="competition.html">Biggest Fish</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#social">Community</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="competition.html#join" class="nav__cta">Join — $15/mo</a></li>
+  </ul>
+  <button class="nav__burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero__content">
+      <span class="hero__eyebrow" id="hero-eyebrow">Western Australia</span>
+      <h1 class="hero__title">HOOKED<br><em>ON</em></h1>
+      <p class="hero__sub" id="hero-subtitle">WA's monthly biggest-fish competition. Five species, one winner each — no points, no leaderboard maths. Adults and Kids divisions, every month.</p>
+      <div class="hero__actions">
+        <a href="competition.html#join" class="btn btn--red">Join — $15/month</a>
+        <a href="competition.html" class="btn btn--outline">This Month's Species</a>
+      </div>
+    </div>
+  </div>
+  <svg class="tide" id="tide-svg" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,80 L1440,80 L1440,120 L0,120 Z" fill="rgba(0,48,73,0.35)"/>
+  </svg>
+</section>
+
+<!-- STATS -->
+<section class="section section--card">
+  <div class="container">
+    <div class="stats" id="stats-bar">
+      <div class="stat"><div class="stat__val">$<span>15</span></div><div class="stat__label">Per Month</div></div>
+      <div class="stat"><div class="stat__val">5</div><div class="stat__label">Species Monthly</div></div>
+      <div class="stat"><div class="stat__val">1</div><div class="stat__label">Winner Per Species</div></div>
+      <div class="stat"><div class="stat__val">2</div><div class="stat__label">Divisions — Adult & Kids</div></div>
+      <div class="stat"><div class="stat__val">WA</div><div class="stat__label">Born & Based</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section section--dark" id="about">
+  <div class="container">
+    <div class="about__grid">
+      <div class="about__visual">
+        <div class="about__img-frame">
+          <img id="about-image" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover">
+          <div class="about__placeholder" id="about-placeholder">
+            <span class="about__placeholder-icon">🎣</span>
+            <span>Add your hero image here</span>
+          </div>
+        </div>
+        <div class="about__badge" id="about-badge">WA BUILT</div>
+      </div>
+      <div>
+        <span class="section-label">About Hooked On</span>
+        <h2 class="section-title" id="about-heading">Fishing Is Our Culture</h2>
+        <p class="section-body" id="about-body">Hooked On started in the water. We're a WA fishing brand built around the culture of offshore, estuary, and river fishing in this state. Hooked On Biggest Fish is our monthly competition — simple, skill-based, and built for anglers of every age.</p>
+        <div class="about__list">
+          <div class="about__item">
+            <span class="about__item-icon">🐟</span>
+            <div class="about__item-text">
+              <strong>Biggest Fish Wins</strong>
+              <span>No points, no scoring formula. Land the biggest verified fish of the species and the prize is yours.</span>
+            </div>
+          </div>
+          <div class="about__item">
+            <span class="about__item-icon">👨‍👩‍👧</span>
+            <div class="about__item-text">
+              <strong>Adults & Kids, Side by Side</strong>
+              <span>Every month, the 3 most accessible species automatically form the Kids division — junior anglers always have a fair shot.</span>
+            </div>
+          </div>
+          <div class="about__item">
+            <span class="about__item-icon">📍</span>
+            <div class="about__item-text">
+              <strong>WA-Built for WA Waters</strong>
+              <span>Every species and every month's rules are designed around Western Australian fishing — including current demersal closure rules.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section section--card">
+  <div class="container">
+    <span class="section-label">How It Works</span>
+    <h2 class="section-title">Five Species. One Winner Each.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step__num">1</div>
+        <div class="step__icon">📅</div>
+        <div class="step__title">Species Announced</div>
+        <div class="step__body">5 Adult species and prizes announced 5–7 days before each month — from a $500 hero species down to an $80 easy target.</div>
+      </div>
+      <div class="step">
+        <div class="step__num">2</div>
+        <div class="step__icon">🎣</div>
+        <div class="step__title">Go Fishing</div>
+        <div class="step__body">Adults target all 5. Kids (under 16) compete in the 3 most accessible. Fish all month, as much as you like.</div>
+      </div>
+      <div class="step">
+        <div class="step__num">3</div>
+        <div class="step__icon">📏</div>
+        <div class="step__title">Measure & Submit</div>
+        <div class="step__body">Fish on a measuring mat, this month's Hooked On code in frame. Submit — unlimited attempts, only your biggest counts.</div>
+      </div>
+      <div class="step">
+        <div class="step__num">4</div>
+        <div class="step__icon">🏆</div>
+        <div class="step__title">Biggest Fish Wins</div>
+        <div class="step__body">Month closes, the single biggest verified fish per species takes that species' prize. Simple as that.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY / SOCIAL -->
+<section class="section section--navy" id="social">
+  <div class="container">
+    <span class="section-label">Community</span>
+    <h2 class="section-title">Follow the Crew</h2>
+    <p class="section-body">Monthly species drops, winner announcements, and WA fishing content. Follow Hooked On so you never miss the next lineup.</p>
+    <div class="social-grid" id="social-grid"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section section--dark" id="contact">
+  <div class="container">
+    <div class="contact-row">
+      <div>
+        <span class="section-label">Get in Touch</span>
+        <h2 class="section-title">Contact Hooked On</h2>
+        <p class="section-body" style="margin-bottom:2rem">Questions about Biggest Fish, entry verification, partnerships, or anything else — reach out below.</p>
+        <div style="display:flex;flex-direction:column;gap:1rem">
+          <div style="padding:1.25rem;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--red)">
+            <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--red);margin-bottom:0.4rem">Email</div>
+            <div style="font-size:0.9rem" data-email>support@hookedon.com.au</div>
+          </div>
+          <div style="padding:1.25rem;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--red)">
+            <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--red);margin-bottom:0.4rem">Based In</div>
+            <div style="font-size:0.9rem" data-location>Perth, Western Australia</div>
+          </div>
+          <div style="padding:1.25rem;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--red)">
+            <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--red);margin-bottom:0.4rem">Response Time</div>
+            <div style="font-size:0.9rem" data-response-time>Within 24 hours on business days</div>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form" id="contact-form">
+        <div class="form-group">
+          <label for="cf-name">Full Name</label>
+          <input type="text" id="cf-name" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label for="cf-email">Email</label>
+          <input type="email" id="cf-email" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="cf-subject">Subject</label>
+          <select id="cf-subject">
+            <option>Biggest Fish question</option>
+            <option>Entry verification</option>
+            <option>Partnership / sponsorship</option>
+            <option>Technical issue</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cf-msg">Message</label>
+          <textarea id="cf-msg" placeholder="Your message..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn--red btn--full">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand">HOOKED <span>ON</span></div>
+        <p class="footer__tagline" data-tagline>Western Australia's monthly biggest-fish competition. Built by anglers for anglers.</p>
+      </div>
+      <div>
+        <div class="footer__heading">Biggest Fish</div>
+        <ul class="footer__links">
+          <li><a href="competition.html">This Month's Species</a></li>
+          <li><a href="competition.html#how">How It Works</a></li>
+          <li><a href="competition.html#join">Join — $15/mo</a></li>
+          <li><a href="competition.html#winners">Past Winners</a></li>
+          <li><a href="competition.html#rules">Rules & T&Cs</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__heading">Hooked On</div>
+        <ul class="footer__links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#social">Community</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Hooked On Operations Pty Ltd. All rights reserved. ABN: <span data-abn>[INSERT ABN]</span></span>
+      <div class="footer__legal"><a href="competition.html#rules">T&Cs</a><a href="#">Privacy</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/content.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

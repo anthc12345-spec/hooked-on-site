@@ -1,0 +1,54 @@
+{
+  "brand": {
+    "name": "Hooked On",
+    "tagline": "Western Australia's monthly biggest-fish competition. Built by anglers for anglers.",
+    "email": "support@hookedon.com.au",
+    "abn": "[INSERT ABN]",
+    "location": "Perth, Western Australia",
+    "response_time": "Within 24 hours on business days"
+  },
+  "hero": {
+    "eyebrow": "Western Australia",
+    "title_line1": "HOOKED",
+    "title_line2": "ON",
+    "title_accent": "",
+    "subtitle": "WA's monthly biggest-fish competition. Five species, one winner each — no points, no leaderboard maths. Adults and Kids divisions, every month."
+  },
+  "about": {
+    "heading": "Fishing Is Our Culture",
+    "body": "Hooked On started in the water. We're a WA fishing brand built around the culture of offshore, estuary, and river fishing in this state. Our monthly Biggest Fish competition is simple, skill-based, and built for anglers of every age.",
+    "badge_text": "WA BUILT",
+    "hero_image": "",
+    "hero_image_alt": "Hooked On crew fishing offshore WA"
+  },
+  "social": [
+    {
+      "platform": "Instagram",
+      "handle": "@hookedon",
+      "url": "https://instagram.com/hookedon",
+      "icon": "📷",
+      "description": "Monthly species drops, winner announcements, WA fishing content."
+    },
+    {
+      "platform": "TikTok",
+      "handle": "@hookedon",
+      "url": "https://tiktok.com/@hookedon",
+      "icon": "🎬",
+      "description": "Catch videos, gear unboxing, competition results and WA fishing short-form."
+    },
+    {
+      "platform": "Facebook",
+      "handle": "Hooked On",
+      "url": "https://facebook.com/hookedon",
+      "icon": "👥",
+      "description": "Community updates, monthly results, and discussion for WA anglers."
+    }
+  ],
+  "stats": [
+    { "value": "$15", "label": "Per Month" },
+    { "value": "5", "label": "Species Monthly" },
+    { "value": "1", "label": "Winner Per Species" },
+    { "value": "2", "label": "Divisions — Adult & Kids" },
+    { "value": "WA", "label": "Born & Based" }
+  ]
+}
